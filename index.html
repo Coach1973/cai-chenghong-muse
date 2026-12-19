@@ -5,11 +5,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>蔡丞弘｜商用飲水設備・台品飲水設備有限公司</title>
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="蔡丞弘｜商用飲水設備・台品飲水設備有限公司">
-    <meta property="og:description" content="蔡丞弘，台品飲水設備有限公司負責人，專注商用飲水設備、淨水器、三溫飲水機、全戶過濾、軟水設備、濾心耗材更換與維修。">
-    <meta property="og:image" content="https://event.bymyway.com/curated/cai-chenghong-muse/images/hero.webp">
 <meta name="description" content="蔡丞弘，台品飲水設備有限公司負責人，專注商用飲水設備、淨水器、三溫飲水機、全戶過濾、軟水設備、濾心耗材更換與維修。">
+<script>if(window.location.hash){document.documentElement.style.scrollBehavior='auto';}</script>
 <style>
 :root{
   --ink:#102a43;--muted:#486581;--deep:#06283d;--deep2:#0b3b57;--cyan:#19b8d6;--blue:#1479b8;
@@ -84,7 +81,8 @@ h1 .accent{background:linear-gradient(90deg,#8cecff,#fff2c9);-webkit-background-
 .stats{position:relative;z-index:2;max-width:1440px;margin:58px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .stat{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.22);border-radius:24px;padding:22px 24px;backdrop-filter:blur(10px)}
 .stat b{display:block;font-size:42px;line-height:1.15;color:#fff}
-.stat span{font-size:20px;color:#cdeef5}
+.stat b span{font-size:inherit;color:inherit}
+.stat>span{font-size:20px;color:#cdeef5}
 .marquee{overflow:hidden;background:var(--gold);color:#17324a;padding:14px 0;font-weight:900;font-size:22px}
 .marquee-track{display:flex;width:max-content;animation:marquee 28s linear infinite}
 .marquee-track span{padding:0 28px;white-space:nowrap}
@@ -243,8 +241,8 @@ footer a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,25
     </figure>
   </div>
   <div class="stats" aria-label="重點數字">
-    <div class="stat"><b><span class="count" data-count="2016">2016</span></b><span>台品飲水核准設立</span></div>
-    <div class="stat"><b><span class="count" data-count="6">6</span> 大</b><span>公開服務項目</span></div>
+    <div class="stat"><b>2016</b><span>台品飲水核准設立</span></div>
+    <div class="stat"><b>6 大</b><span>公開服務項目</span></div>
     <div class="stat"><b>三溫</b><span>冷、溫、熱飲水需求</span></div>
     <div class="stat"><b>BNI</b><span>商用飲水設備代表</span></div>
   </div>
@@ -443,6 +441,7 @@ footer a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,25
 
 <script>
 (function(){
+  if(window.location.hash){document.documentElement.style.scrollBehavior='auto';}
   var progress=document.getElementById('progress');
   function onScroll(){
     var max=document.documentElement.scrollHeight-window.innerHeight;
@@ -464,24 +463,12 @@ footer a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,25
     });
   }
   revealInView();
-  window.addEventListener('load',function(){setTimeout(revealInView,400);});
+  window.addEventListener('load',function(){
+    revealInView();
+    setTimeout(revealInView,400);
+    setTimeout(function(){document.documentElement.style.scrollBehavior='';},900);
+  });
   window.addEventListener('hashchange',function(){setTimeout(revealInView,650);setTimeout(revealInView,1300);});
-
-  var counters=document.querySelectorAll('.count');
-  var cio=new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-      if(!entry.isIntersecting)return;
-      var el=entry.target,target=parseInt(el.dataset.count,10),start=null;
-      function tick(ts){
-        if(!start)start=ts;
-        var p=Math.min((ts-start)/1100,1);
-        el.textContent=Math.round(target*p).toLocaleString('en-US');
-        if(p<1)requestAnimationFrame(tick);else el.textContent=target.toLocaleString('en-US');
-      }
-      requestAnimationFrame(tick);cio.unobserve(el);
-    });
-  },{threshold:.6});
-  counters.forEach(function(el){cio.observe(el);});
 
   var sections=['top','about','services','scenarios','process','bni','contact'];
   var dots=document.querySelectorAll('.dots a');
